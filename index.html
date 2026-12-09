@@ -163,35 +163,61 @@ input[type=checkbox]{width:22px;height:22px;flex-shrink:0}
 .btn-use{padding:7px 12px;border:0;border-radius:8px;background:#00468B;color:#fff;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0}
 .load-error{display:none;margin:12px 16px;padding:12px 14px;border-radius:10px;background:#fff0f0;border:1px solid #ffb4b4;color:#a51f1f;font-size:13px}
 .load-error.show{display:block}
-.footer-ver{text-align:center;font-size:11px;color:#aeaeb2;padding:6px 0 18px}
-/* t2: collapsible groups + floating Save & Sync */
-#list-view{padding-bottom:96px}
-.grp{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:10px;overflow:hidden}
-.grp>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;min-height:56px}
-.grp>summary::-webkit-details-marker{display:none}
-.grp-text{flex:1;min-width:0}
-.grp-title{font-size:16px;font-weight:700;display:block}
-.grp-sum{font-size:12px;color:#8e8e93;display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.grp-chev{color:#c7c7cc;font-size:18px;transition:transform .15s}
-.grp[open] .grp-chev{transform:rotate(90deg)}
-.grp-body{padding:0 12px 12px}
-.grp-body .settings-row{box-shadow:none;background:#f7f7f9;padding:12px 14px}
-.grp-body .experimental-card{margin:0 0 8px}
-.sel{font:inherit;font-size:15px;padding:8px 10px;border:1px solid #d1d1d6;border-radius:9px;background:#fff;color:#1c1c1e;max-width:52%}
-.sub-row{margin-left:14px;border-left:3px solid #d8e6f5}
-.save-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 16px 26px;background:rgba(242,242,247,.96);border-top:1px solid #e5e5ea;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.save-state{flex:1;font-size:13px;color:#8e8e93}
+/* ---- t3 settings layout ---- */
+#list-view{padding-bottom:100px}
+.hdr-watch{font-size:12px;opacity:.85;margin-top:3px}
+.nav-row{display:flex;align-items:center;gap:12px;width:100%;background:#fff;border:0;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:14px 16px;margin:4px 0 8px;text-align:left;cursor:pointer;color:#1c1c1e;min-height:56px}
+.nav-text{flex:1;min-width:0}
+.nav-title{display:block;font-size:16px;font-weight:650}
+.nav-sub{display:block;font-size:12px;color:#8e8e93;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{color:#c7c7cc;font-size:22px;line-height:1}
+.group{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:10px;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #f2f2f7;min-height:56px}
+.row:last-child{border-bottom:0}
+.hidden{display:none!important}
+.row-text{flex:1;min-width:0}
+.row-label{display:block;font-size:16px;font-weight:600}
+.row-desc{display:block;font-size:12px;color:#8e8e93;margin-top:2px;line-height:1.35}
+.row-desc.warn{color:#b26a00}
+.seg{display:flex;background:#e9e9ee;border-radius:9px;padding:2px;gap:2px;flex-shrink:0}
+.seg button{border:0;background:transparent;border-radius:7px;padding:7px 10px;font-size:14px;font-weight:600;color:#3a3a3c;cursor:pointer;min-width:44px;min-height:34px}
+.seg button.on{background:#fff;color:#00468B;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.seg button:disabled{color:#b0b0b5}
+.metric-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:#e9e9ee;border-radius:9px;padding:2px;margin:8px 0 0}
+.metric-seg button{border:0;background:transparent;border-radius:7px;padding:9px 2px;font-size:14px;font-weight:600;color:#3a3a3c;cursor:pointer;min-height:40px}
+.metric-seg button.on{background:#fff;color:#00468B;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.row.stack{display:block}
+.sw{position:relative;width:51px;height:31px;flex-shrink:0}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw span{position:absolute;inset:0;background:#e9e9ea;border-radius:16px;transition:background .15s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:27px;height:27px;left:2px;top:2px;background:#fff;border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .15s}
+.sw input:checked+span{background:#34c759}
+.sw input:checked+span:before{transform:translateX(20px)}
+.sw input:focus-visible+span{outline:2px solid #00468B;outline-offset:2px}
+details.more{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:10px;overflow:hidden}
+details.more>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;min-height:56px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more[open]>summary{border-bottom:1px solid #f2f2f7}
+details.more[open] .chev{transform:rotate(90deg)}
+.chev{transition:transform .15s}
+.sub-head{font-size:11px;font-weight:700;color:#8e8e93;text-transform:uppercase;letter-spacing:.5px;padding:12px 16px 4px;background:#fafafc}
+.link-btn{border:0;background:none;color:#00468B;font-size:15px;font-weight:600;padding:14px 16px;width:100%;text-align:left;cursor:pointer}
+.cal-wrap{padding:0 16px 12px}
+.cal-wrap .experimental-card{margin:0}
+.save-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:12px;padding:10px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(242,242,247,.97);border-top:1px solid #e5e5ea}
+.save-state{flex:1;font-size:13px;color:#8e8e93;line-height:1.3}
 .save-bar.dirty .save-state{color:#6c4b00;font-weight:650}
-.save-btn{border:0;border-radius:12px;background:#00468B;color:#fff;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap}
-.save-bar:not(.dirty) .save-btn{background:#e5e5ea;color:#00468B}
-@media(min-width:480px){.save-bar{max-width:480px;margin:auto}}
+.save-btn{border:0;border-radius:12px;background:#e5e5ea;color:#00468B;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:48px}
+.save-bar.dirty .save-btn{background:#00468B;color:#fff}
 .diag-block{margin-top:8px;padding:8px 10px;border-radius:8px;background:#eef3fa;color:#2c3e57;font-size:12px;line-height:1.5}
+.toast{bottom:96px}
+.footer-ver{text-align:center;font-size:11px;color:#aeaeb2;padding:6px 0 18px}
 @media(min-width:480px){body{max-width:480px;margin:auto}}
 </style>
 </head>
 <body>
 <div id="list-view">
-  <div class="hdr"><h1>&#9201; Interval Coach</h1><div class="hdr-sub">Workout Configuration</div></div>
+  <div class="hdr"><h1>&#9201; Interval Coach</h1><div class="hdr-sub">Workout Configuration</div><div class="hdr-watch" id="hdr-watch"></div></div>
   <div id="load-error" class="load-error">Couldn't read your data from the watch app. Close this page and open settings again. Nothing has been changed.</div>
   <div class="section">
     <div style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0 4px"><div class="section-title" style="padding:0">Workouts</div><div id="wk-count" style="font-size:12px;color:#8e8e93"></div></div>
@@ -200,43 +226,47 @@ input[type=checkbox]{width:22px;height:22px;flex-shrink:0}
     <div id="tmpl-section" class="tmpl-section"><div class="card" id="tmpl-list"></div></div>
     <button id="tmpl-toggle-btn" class="tmpl-btn" onclick="showTemplates()">&#9660; Start from template</button>
     <div id="limit-note" class="limit-note">Eight-workout limit reached. Delete a workout to create another.</div>
-    <button class="btn-history" onclick="showHistory()">View Workout History</button>
   </div>
   <div class="section">
-    <div class="section-title">Settings</div>
-    <details class="grp" id="grp-watch" open>
-      <summary><span class="grp-text"><span class="grp-title">On the watch</span><span class="grp-sum" id="sum-watch"></span></span><span class="grp-chev">&#x203A;</span></summary>
-      <div class="grp-body">
-        <div class="settings-row"><div><span class="settings-label">Watch shows</span><span class="settings-desc">Under the timer, in Free Run and intervals</span></div>
-          <select class="sel" id="metric-sel" aria-label="Watch shows"><option value="pace">Pace</option><option value="distance">Distance</option><option value="cadence">Cadence (beta)</option><option value="off">Steps only</option></select></div>
-        <div class="settings-row sub-row" id="pace-row"><div><span class="settings-label">Pace</span><span class="settings-desc" id="pace-desc"></span></div>
-          <select class="sel" id="pace-sel" aria-label="Pace type"><option value="auto">Auto</option><option value="rolling">Rolling 30 s</option><option value="average">Whole-run avg</option></select></div>
-        <div id="cad-cal-card" class="experimental-card" aria-hidden="true">
+    <button class="nav-row" onclick="showHistory()"><span class="nav-text"><span class="nav-title">Workout history</span><span class="nav-sub" id="hist-nav-sub"></span></span><span class="chev">&#x203A;</span></button>
+  </div>
+  <div class="section">
+    <div class="section-title">On your watch</div>
+    <div class="group">
+      <div class="row stack" id="row-metric">
+        <span class="row-label">Shown with your timer</span>
+        <div class="metric-seg" role="radiogroup" aria-label="Shown with your timer">
+          <button type="button" data-v="pace">Pace</button><button type="button" data-v="distance">Distance</button><button type="button" data-v="cadence">Cadence</button><button type="button" data-v="off">Steps</button>
+        </div>
+        <span class="row-desc" id="metric-desc"></span>
+      </div>
+      <div class="row" id="row-units"><div class="row-text"><span class="row-label">Units</span><span class="row-desc" id="units-desc"></span></div>
+        <div class="seg" role="radiogroup" aria-label="Units" id="units-seg"><button type="button" data-v="auto">Auto</button><button type="button" data-v="km">km</button><button type="button" data-v="mi">mi</button></div></div>
+      <div class="row"><div class="row-text"><span class="row-label">Vibration cues</span><span class="row-desc">Buzz before and at each phase change</span></div><label class="sw"><input type="checkbox" id="warn-cb" aria-label="Vibration cues"><span></span></label></div>
+      <div class="row" id="row-sound"><div class="row-text"><span class="row-label">Watch sounds</span><span class="row-desc" id="sound-desc">Phase tones from the speaker</span></div><label class="sw"><input type="checkbox" id="sound-cb" aria-label="Watch sounds"><span></span></label></div>
+    </div>
+    <details class="more" id="more">
+      <summary><span class="nav-text"><span class="nav-title">More settings</span><span class="nav-sub" id="more-sum"></span></span><span class="chev">&#x203A;</span></summary>
+      <div class="sub-head">Workout</div>
+      <div class="row"><div class="row-text"><span class="row-label">3-2-1 countdown</span><span class="row-desc">Before starting and when resuming</span></div><label class="sw"><input type="checkbox" id="countdown-cb" aria-label="3-2-1 countdown"><span></span></label></div>
+      <div class="row"><div class="row-text"><span class="row-label">Halfway cue</span><span class="row-desc">One pulse halfway through phases of 20 s or more</span></div><label class="sw"><input type="checkbox" id="halfway-cb" aria-label="Halfway cue"><span></span></label></div>
+      <div class="row" id="row-pace"><div class="row-text"><span class="row-label">Pace type</span><span class="row-desc" id="pace-desc"></span></div>
+        <div class="seg" role="radiogroup" aria-label="Pace type" id="pace-seg"><button type="button" data-v="auto">Auto</button><button type="button" data-v="rolling">30 s</button><button type="button" data-v="average">Avg</button></div></div>
+      <div class="cal-wrap hidden" id="row-cal">
+    <div id="cad-cal-card" class="experimental-card show">
       <div class="experimental-title">Cadence calibration</div>
       <div class="experimental-note">Wrist step counts can be less accurate than phone or hip-worn pedometers, and Pebble may count low. To calibrate, divide your phone's step count by Pebble's (e.g. 500 &divide; 400 = 1.25x). Treat it as a signal, not gospel.</div>
       <div class="cal-row"><div class="cal-slider-wrap"><input type="range" id="cad-mult" min="0.60" max="1.80" step="0.05" value="1.00" aria-label="Cadence multiplier"><div class="cal-scale"><span>0.60x</span><div class="cal-tick-mark" title="1.0x default"></div><span>1.80x</span></div></div><div class="cal-value-wrap"><span class="cal-value" id="cad-mult-value">1.00x</span><span class="cal-default" id="cad-default-label">default</span></div></div>
     </div>
-        <div class="settings-row"><div><span class="settings-label">Phase vibration cues</span><span class="settings-desc">Vibrate before and at phase changes, even in Quiet Time</span></div><input type="checkbox" id="warn-cb"></div>
-        <div class="settings-row"><div><span class="settings-label">Halfway cue</span><span class="settings-desc">One pulse at the midpoint of phases 20 s or longer</span></div><input type="checkbox" id="halfway-cb"></div>
-        <div class="settings-row"><div><span class="settings-label">3-2-1 countdown</span><span class="settings-desc">Before starting and when resuming</span></div><input type="checkbox" id="countdown-cb"></div>
-        <div class="settings-row"><div><span class="settings-label">Watch sounds <span class="tag">TIME 2</span></span><span class="settings-desc">Phase tones from the Time 2 speaker. Other watches ignore this.</span></div><input type="checkbox" id="sound-cb"></div>
       </div>
-    </details>
-    <details class="grp" id="grp-gps">
-      <summary><span class="grp-text"><span class="grp-title">Phone GPS</span><span class="grp-sum" id="sum-gps"></span></span><span class="grp-chev">&#x203A;</span></summary>
-      <div class="grp-body">
-        <div class="settings-row"><div><span class="settings-label">Use phone GPS</span><span class="settings-desc">Distance and pace from your phone, even when it's locked. The Pebble app needs location access ("Always" on iPhone). Uses some phone battery.</span></div><input type="checkbox" id="gps-cb"></div>
-      </div>
-    </details>
-    <details class="grp" id="grp-diag">
-      <summary><span class="grp-text"><span class="grp-title">Troubleshooting</span><span class="grp-sum" id="sum-diag"></span></span><span class="grp-chev">&#x203A;</span></summary>
-      <div class="grp-body">
-        <div class="settings-row"><div><span class="settings-label">Details in history</span><span class="settings-desc">Adds GPS quality, watch link and app-close details to each session</span></div><input type="checkbox" id="diag-cb"></div>
-      </div>
+      <div class="sub-head">Phone</div>
+      <div class="row"><div class="row-text"><span class="row-label">Use phone GPS</span><span class="row-desc">Measured distance and pace, even with the phone locked. Needs "Always" location access for the Pebble app.</span></div><label class="sw"><input type="checkbox" id="gps-cb" aria-label="Use phone GPS"><span></span></label></div>
+      <div class="row"><div class="row-text"><span class="row-label">Troubleshooting details</span><span class="row-desc">Adds GPS, watch link and app-close details to each session in history</span></div><label class="sw"><input type="checkbox" id="diag-cb" aria-label="Troubleshooting details"><span></span></label></div>
+      <button class="link-btn" onclick="resetDefaults()">Reset settings to defaults</button>
     </details>
   </div>
   <div class="footer-ver" id="footer-ver"></div>
-  <div class="save-bar" id="save-bar"><span class="save-state" id="save-state">Settings match your watch</span><button class="save-btn" onclick="sendAll()">Save &amp; Sync</button></div>
+  <div class="save-bar" id="save-bar"><span class="save-state" id="save-state">Everything is synced</span><button class="save-btn" onclick="sendAll()">Save &amp; Sync</button></div>
 </div>
 
 <div id="history-view">
@@ -261,11 +291,13 @@ input[type=checkbox]{width:22px;height:22px;flex-shrink:0}
 <div class="toast" id="toast"></div>
 
 <script>
-var PAGE_VERSION='3.0t2';
+var PAGE_VERSION='3.0t3';
 var MAX_SEQUENCE=100; // Must match MAX_SEQUENCE in main.c
 var deletedIds=[],historyCleared=false,historyTotal=0;
 var workouts=[],savedHistory=[],editIdx=-1;
-var settings={warnVibrate:true,startCountdown:true,showCadence:false,halfwayCue:true,cadenceMultiplier:1.0,soundMode:1,useGps:true,showGpsDetails:false,watchMetric:'pace',paceBasis:'auto'};
+var DEFAULTS={warnVibrate:true,startCountdown:true,showCadence:false,halfwayCue:true,cadenceMultiplier:1.0,soundMode:1,useGps:true,showGpsDetails:false,watchMetric:'pace',paceBasis:'auto',units:'auto'};
+var settings=JSON.parse(JSON.stringify(DEFAULTS));
+var watchInfo=null,phoneLocale='';
 var phases=[
   {key:'wu',label:'WARM UP',kind:'before'},
   {key:'run',label:'RUN',kind:'repeat'},
@@ -301,16 +333,26 @@ function init(){
       savedHistory=d.history||[];
       historyTotal=Number(d.historyTotal)||savedHistory.length;
       if(d.settings){for(var k in d.settings){if(d.settings.hasOwnProperty(k))settings[k]=d.settings[k];}}
+      watchInfo=d.watch||null;phoneLocale=d.phoneLocale||'';
       dataLoaded=true;
     }
   }catch(e){}
   if(!dataLoaded)document.getElementById('load-error').classList.add('show');
   document.getElementById('footer-ver').textContent='Settings page v'+PAGE_VERSION;
+  if(!settings.watchMetric)settings.watchMetric=settings.showCadence===true?'cadence':'pace';
+  applySettingsToForm();
+  renderTemplates();renderPhaseFields();bindFormEvents();
+  ['warn-cb','countdown-cb','halfway-cb','sound-cb','gps-cb','diag-cb'].forEach(function(id){document.getElementById(id).addEventListener('change',onSettingChange);});
+  document.getElementById('cad-mult').addEventListener('input',onSettingChange);
+  bindSeg('.metric-seg','watchMetric');bindSeg('#units-seg','units');bindSeg('#pace-seg','paceBasis');
+  applyWatchInfo();
+  renderList();
+}
+function updateCadenceControls(){var cb={checked:true},card=document.getElementById('cad-cal-card'),e=document.getElementById('cad-mult'),v=document.getElementById('cad-mult-value'),dl=document.getElementById('cad-default-label');if(!cb||!card||!e||!v)return;var n=Math.max(0.6,Math.min(1.8,Number(e.value)||1));v.textContent=n.toFixed(2)+'x';v.style.color=n>1.005?'#00468B':n<0.995?'#f09000':'#8e8e93';if(dl)dl.style.display=Math.abs(n-1.0)<0.01?'block':'none';if(cb.checked){card.classList.add('show');card.setAttribute('aria-hidden','false');}else{card.classList.remove('show');card.setAttribute('aria-hidden','true');}}
+/* ---- t3 settings ---------------------------------------------------- */
+function applySettingsToForm(){
   document.getElementById('warn-cb').checked=settings.warnVibrate!==false;
   document.getElementById('countdown-cb').checked=settings.startCountdown!==false;
-  if(!settings.watchMetric)settings.watchMetric=settings.showCadence===true?'cadence':'pace';
-  document.getElementById('metric-sel').value=settings.watchMetric;
-  document.getElementById('pace-sel').value=settings.paceBasis||'auto';
   document.getElementById('halfway-cb').checked=settings.halfwayCue!==false;
   document.getElementById('sound-cb').checked=settings.soundMode!==0;
   if(settings.useGps===undefined&&settings.gpsProbe!==undefined)settings.useGps=settings.gpsProbe!==false;
@@ -318,26 +360,59 @@ function init(){
   document.getElementById('diag-cb').checked=settings.showGpsDetails===true;
   var cm=Number(settings.cadenceMultiplier);if(!cm||cm<0.6||cm>1.8)cm=1;
   document.getElementById('cad-mult').value=cm.toFixed(2);
-  updateCadenceControls();renderTemplates();
-  renderPhaseFields();bindFormEvents();
-  ['warn-cb','countdown-cb','halfway-cb','sound-cb','gps-cb','diag-cb','metric-sel','pace-sel'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){updateCadenceControls();markPageDirty();});});
-  document.getElementById('cad-mult').addEventListener('input',function(){updateCadenceControls();markPageDirty();});
-  renderList();
+  if(['auto','km','mi'].indexOf(settings.units)<0)settings.units='auto';
+  if(['auto','rolling','average'].indexOf(settings.paceBasis)<0)settings.paceBasis='auto';
+  refreshSettingsUI();
 }
-function updateCadenceControls(){var cb={checked:document.getElementById('metric-sel').value==='cadence'},card=document.getElementById('cad-cal-card'),e=document.getElementById('cad-mult'),v=document.getElementById('cad-mult-value'),dl=document.getElementById('cad-default-label');if(!cb||!card||!e||!v)return;var n=Math.max(0.6,Math.min(1.8,Number(e.value)||1));v.textContent=n.toFixed(2)+'x';v.style.color=n>1.005?'#00468B':n<0.995?'#f09000':'#8e8e93';if(dl)dl.style.display=Math.abs(n-1.0)<0.01?'block':'none';if(cb.checked){card.classList.add('show');card.setAttribute('aria-hidden','false');}else{card.classList.remove('show');card.setAttribute('aria-hidden','true');}updateWatchControls();}
-/* t2: pace type only matters for Pace; summaries show the state of closed groups. */
-var PACE_DESC={auto:'Free Run: last 30 s. Intervals: this phase so far.',rolling:'Last 30 s, all workouts',average:'Whole run so far'};
-function updateWatchControls(){
-  var m=document.getElementById('metric-sel').value,pb=document.getElementById('pace-sel').value,gps=document.getElementById('gps-cb').checked;
-  document.getElementById('pace-row').style.display=m==='pace'?'flex':'none';
-  document.getElementById('pace-desc').textContent=PACE_DESC[pb]||'';
-  var names={pace:'Pace',distance:'Distance',cadence:'Cadence',off:'Steps only'};
-  var w=[names[m]+(m==='pace'&&pb!=='auto'?' ('+(pb==='rolling'?'rolling':'average')+')':'')];
-  w.push(document.getElementById('warn-cb').checked?'cues on':'cues off');
-  if(document.getElementById('halfway-cb').checked)w.push('halfway');
-  document.getElementById('sum-watch').textContent=w.join(' \u00b7 ');
-  document.getElementById('sum-gps').textContent=gps?'On':'Off \u2014 pace and GPS distance unavailable';
-  document.getElementById('sum-diag').textContent=document.getElementById('diag-cb').checked?'Details shown in history':'Off';
+function bindSeg(sel,key){
+  var bs=document.querySelectorAll(sel+' button');
+  for(var i=0;i<bs.length;i++)bs[i].addEventListener('click',function(){if(this.disabled)return;settings[key]=this.getAttribute('data-v');onSettingChange();});
+}
+function setSeg(sel,v){var bs=document.querySelectorAll(sel+' button');for(var i=0;i<bs.length;i++){var on=bs[i].getAttribute('data-v')===v;bs[i].classList.toggle('on',on);bs[i].setAttribute('aria-checked',on?'true':'false');bs[i].setAttribute('role','radio');}}
+function onSettingChange(){refreshSettingsUI();markPageDirty();}
+var MILE_REGIONS={US:1,LR:1,MM:1};
+function regionOf(l){var m=/[-_]([A-Za-z]{2})(?:$|[-_])/.exec(String(l||''));return m?m[1].toUpperCase():'';}
+function autoMiles(){var l=phoneLocale;if(!regionOf(l))l=navigator.language||'';return !!MILE_REGIONS[regionOf(l)];}
+function useMiles(){return settings.units==='mi'||(settings.units!=='km'&&autoMiles());}
+var METRIC_DESC={
+  pace:'Free Run: last 30 s. Intervals: this phase so far. Shows distance until GPS locks on.',
+  distance:'Distance so far, measured by phone GPS',
+  cadence:'Estimated steps per minute (beta). Wrist step counts can run low.',
+  off:'Step count only'};
+var PACE_DESC={auto:'Smart: last 30 s in Free Run, current phase in intervals',rolling:'Always the last 30 s',average:'Average for the whole run so far'};
+function refreshSettingsUI(){
+  var gps=document.getElementById('gps-cb').checked,m=settings.watchMetric||'pace';
+  setSeg('.metric-seg',m);setSeg('#units-seg',settings.units);setSeg('#pace-seg',settings.paceBasis);
+  var md=METRIC_DESC[m]||'';
+  if(!gps&&(m==='pace'||m==='distance'))md=(m==='pace'?'Pace needs phone GPS, which is off. The watch will show estimated distance instead.':'Phone GPS is off, so distance is estimated from steps.');
+  var e=document.getElementById('metric-desc');e.textContent=md;e.className='row-desc'+(!gps&&(m==='pace'||m==='distance')?' warn':'');
+  document.getElementById('units-desc').textContent=settings.units==='auto'?('Auto: '+(autoMiles()?'miles':'kilometres')+' for your region'):(settings.units==='mi'?'Miles':'Kilometres');
+  document.getElementById('row-pace').classList.toggle('hidden',m!=='pace');
+  document.getElementById('pace-desc').textContent=PACE_DESC[settings.paceBasis]||'';
+  document.getElementById('row-cal').classList.toggle('hidden',m!=='cadence');
+  updateCadenceControls();
+  var s=[];
+  s.push('Countdown '+(document.getElementById('countdown-cb').checked?'on':'off'));
+  s.push('halfway '+(document.getElementById('halfway-cb').checked?'on':'off'));
+  s.push('GPS '+(gps?'on':'off'));
+  if(document.getElementById('diag-cb').checked)s.push('details on');
+  document.getElementById('more-sum').textContent=s.join(' \u00b7 ');
+}
+var MODEL_NAMES={aplite:'Pebble',basalt:'Pebble Time',chalk:'Pebble Time Round',diorite:'Pebble 2',emery:'Pebble Time 2',flint:'Pebble 2 Duo',gabbro:'Pebble Round 2'};
+function applyWatchInfo(){
+  var w=watchInfo,sr=document.getElementById('row-sound'),sd=document.getElementById('sound-desc'),hw=document.getElementById('hdr-watch');
+  if(w&&w.platform){
+    var name=MODEL_NAMES[w.platform]||'Pebble';
+    if(/steel/i.test(w.model||''))name+=' Steel';
+    if(w.platform==='diorite'&&/hr/i.test(w.model||''))name='Pebble 2 HR';
+    hw.textContent='Connected: '+name;
+  }
+  if(w&&w.speaker===false)sr.classList.add('hidden');
+  else if(!w||w.speaker===undefined)sd.textContent='Phase tones on watches with a speaker (Pebble Time 2)';
+}
+function resetDefaults(){
+  settings=JSON.parse(JSON.stringify(DEFAULTS));
+  applySettingsToForm();markPageDirty();toast('Defaults restored. Save & Sync to apply.');
 }
 function bindFormEvents(){
   document.getElementById('f-name').addEventListener('input',function(){formDirty=true;updateNameMeta();clearNameError();});
@@ -350,7 +425,8 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function pad(n){return n<10?'0'+n:String(n);}
 function fmtD(s){s=Number(s)||0;var m=Math.floor(s/60),x=s%60;return m?(x?m+'m '+x+'s':m+'m'):x+'s';}
 function total(w){return((w.run||0)+(w.jog||0)+(w.walk||0)+(w.rest||0))*(w.reps||1)+(w.warmup||0)+(w.cooldown||0);}
-function renderList(){
+function renderHistNav(){var e=document.getElementById('hist-nav-sub');if(!e)return;var n=savedHistory.length;if(!n){e.textContent='No sessions yet';return;}var x=savedHistory[0];e.textContent=n+' session'+(n===1?'':'s')+' \u00b7 last: '+(x.name||'Workout')+', '+hDate(x.date).split(' ')[0];}
+function renderList(){renderHistNav();
   clearPendingDelete();
   var e=document.getElementById('workout-list'),countEl=document.getElementById('wk-count'),addBtn=document.getElementById('add-workout-btn'),note=document.getElementById('limit-note');
   if(countEl)countEl.textContent=workouts.length+' / 8';
@@ -434,7 +510,7 @@ function hDate(v){var d=new Date((Number(v)||0)*1000);return d.toLocaleDateStrin
 function phaseColour(t){var c=['#b8b8bd','#009A00','#00AAFF','#FFAA00','#ff3b30','#44c7f4'];return c[Number(t)||0]||'#8e8e93';}
 function histPhaseLabel(t){var l=['WARM UP','RUN','JOG','WALK','REST','COOL DOWN'];return l[Number(t)||0]||'PHASE';}
 function phaseCadenceText(ph){var spm=Number(ph.cadence)||0;if(spm>=50)return '~'+spm+' SPM avg';if((Number(ph.steps)||0)>0)return '<50 SPM est.';return 'No cadence';}
-function fmtPace(secPerKm){var m=Math.floor(secPerKm/60),x=Math.round(secPerKm%60);if(x===60){m++;x=0;}return m+':'+pad(x)+' /km';}
+function fmtPace(secPerKm){var mi=useMiles(),v=mi?secPerKm*1.609344:secPerKm,m=Math.floor(v/60),x=Math.round(v%60);if(x===60){m++;x=0;}return m+':'+pad(x)+(mi?' /mi':' /km');}
 function phaseExtraLines(ph,gt){var out='',d=Number(ph.distance)||0,dur=Number(ph.duration)||0;if(ph.avgHr>0)out+='<div class="phase-detail-subvalue">HR '+ph.avgHr+' avg'+(ph.maxHr>0?' &middot; '+ph.maxHr+' max':'')+'</div>';var t=gt&&gt[ph.type];if(t&&t.dist>0&&t.dur>0){var gp=t.dur*1000/t.dist;if(gp>=120&&gp<=1200){out+='<div class="phase-detail-subvalue">'+fmtPace(gp)+' GPS</div>';return out;}}if(d>=100&&dur>0){var pace=dur*1000/d;if(pace>=120&&pace<=1200)out+='<div class="phase-detail-subvalue">~'+fmtPace(pace)+' est.</div>';}return out;}
 function renderPhaseDetail(x){var ph=x.phases||[];if(!ph.length)return '<div class="phase-detail"><div class="phase-detail-title">Phase breakdown</div><div class="meta">No phase-level data was saved for this session.</div></div>';var gt=(x.gps&&x.gps.ok&&x.gps.types)||null;var html='<div class="phase-detail"><div class="phase-detail-title">Phase breakdown</div>';ph.forEach(function(p){var count=Number(p.count)||0,dur=Number(p.duration)||0,steps=Number(p.steps)||0,label=p.label||histPhaseLabel(p.type);var perRound=count>1?Math.round(dur/count):dur;var meta=count>1?(count+' rounds &middot; '+hDur(perRound)+' avg'):hDur(dur);var extra=phaseExtraLines(p,gt)+(p.maxCadence>=50?'<div class="phase-detail-subvalue">peak ~'+p.maxCadence+' SPM</div>':'');html+='<div class="phase-detail-row"><div class="phase-chip" style="background:'+phaseColour(p.type)+'"></div><div><div class="phase-detail-name">'+esc(label)+'</div><div class="phase-detail-meta">'+meta+'</div></div><div class="phase-detail-value">'+esc(phaseCadenceText(p))+extra+'<div class="phase-detail-subvalue">'+esc(steps)+' steps</div></div></div>';});html+='</div>';return html;}
 
@@ -443,7 +519,7 @@ function renderPhaseDetail(x){var ph=x.phases||[];if(!ph.length)return '<div cla
  * the active-time GPS distance and becomes the main figure. Older test-build
  * reports (g.v <= 3) are only shown when GPS details are turned on.
  */
-function fmtKm(m){m=Number(m)||0;return m>=1000?(m/1000).toFixed(2)+' km':Math.round(m)+' m';}
+function fmtKm(m){m=Number(m)||0;if(useMiles())return(m/1609.344).toFixed(2)+' mi';return m>=1000?(m/1000).toFixed(2)+' km':Math.round(m)+' m';}
 function gpsIsMain(x){return !!(x.gps&&x.gps.v>=4&&x.gps.ok&&x.gps.dist>0);}
 function distanceText(x){
   if(gpsIsMain(x))return esc(fmtKm(x.gps.dist))+'<span class="gps-chip">GPS</span>';
@@ -471,7 +547,8 @@ function gpsDetails(x){
     if(g.hbOk!=null){var tot=(Number(g.hbOk)||0)+(Number(g.hbFail)||0);L.push('Watch link '+(tot?Math.round(g.hbOk*100/tot)+'% ('+g.hbOk+' of '+tot+')':'no data')+(g.hbSkip?' &middot; '+g.hbSkip+' skipped (busy)':''));}
     else L.push('No watch heartbeats received (watch app older than 3.0?)');
     if(g.battS!=null&&g.battE!=null)L.push('Watch battery '+g.battS+'% &rarr; '+g.battE+'%');
-    if(g.firstFixS!=null&&g.firstFixS>30)L.push('First GPS fix '+(g.firstFixS>=120?Math.round(g.firstFixS/60)+' min':g.firstFixS+' s')+' after GO');
+    if(g.firstFixS!=null){if(g.firstFixS>30)L.push('First GPS fix '+(g.firstFixS>=120?Math.round(g.firstFixS/60)+' min':g.firstFixS+' s')+' after GO');}
+    else if(g.lateS>60)L.push('GPS started '+Math.round(g.lateS/60)+' min after GO');
     if(g.gaps)L.push('Watch app silent '+g.gaps+'&times; (closed or out of range)');
     if(g.errors)L.push(g.errors+' GPS error'+(g.errors===1?'':'s'));
   }else{
@@ -479,7 +556,14 @@ function gpsDetails(x){
   }
   return '<div class="gps-details">'+L.join('<br>')+'</div>';
 }
-/* t2: close diagnostics from the watch, shown with details on. */
+/* Sessions rebuilt by the watch after the app stopped mid-workout. */
+function renderRecovered(x){
+  var r=x.recovered;if(!r)return '';
+  var ev=Number(r.event),closed=ev===6||ev===7;
+  var why=closed?'Saved when the app closed mid-workout.':'Recovered after the app stopped unexpectedly.';
+  var tail=closed?'Everything up to the close was kept.':(ev===8?'It stopped soon after something covered the screen (a notification or alarm).':'Time and steps are up to the last save (within a minute).');
+  return '<div class="recovered"><b>'+why+'</b><br>'+tail+'</div>';
+}
 var BTN_NAMES=['','BACK','UP','SELECT','DOWN'];
 var LAUNCH_NAMES=['system','you','phone','wakeup','worker','quick launch','timeline','smartstrap'];
 var CLOSE_NAMES={0:'Ended normally',6:'Closed mid-workout (window closed)',7:'Closed mid-workout (app exit)'};
@@ -487,8 +571,7 @@ var LAST_EV={1:'start',2:'pause',3:'resume',4:'phase change',5:'periodic save',8
 function secs(s){return s==null?'':(s<120?s+' s':Math.round(s/60)+' min');}
 function diagDetails(x){
   var d=x.diag,cb=document.getElementById('diag-cb');if(!d||!(cb?cb.checked:settings.showGpsDetails===true))return '';
-  var L=['<b>Session diagnostics</b>'],rec=x.recovered;
-  var cl=rec?Number(rec.event):Number(d.close);
+  var L=['<b>Session diagnostics</b>'],rec=x.recovered,cl=rec?Number(rec.event):Number(d.close);
   L.push(CLOSE_NAMES[cl]||('Stopped unexpectedly &middot; last save: '+(LAST_EV[cl]||('event '+cl))));
   if(d.covers)L.push('Screen covered '+d.covers+'&times;'+(d.sinceCover!=null?' &middot; last '+secs(d.sinceCover)+' before':'')+(d.coveredNow?' &middot; covered at the time':''));
   if(d.btn)L.push('Last button '+(BTN_NAMES[d.btn]||'?')+(d.sinceBtn!=null?', '+secs(d.sinceBtn)+' before':''));
@@ -498,14 +581,6 @@ function diagDetails(x){
   if(d.launch!=null)L.push('Reopened '+(d.gapMin!=null?d.gapMin+' min later':'later')+' by '+(LAUNCH_NAMES[d.launch]||('reason '+d.launch)));
   if(d.resumed)L.push('Continued after a close '+d.resumed+'&times;');
   return '<div class="diag-block">'+L.join('<br>')+'</div>';
-}
-/* Sessions rebuilt by the watch after the app stopped mid-workout. */
-function renderRecovered(x){
-  var r=x.recovered;if(!r)return '';
-  var ev=Number(r.event),closed=ev===6||ev===7;
-  var why=closed?'Saved when the app closed mid-workout.':'Recovered after the app stopped unexpectedly.';
-  var tail=closed?'Everything up to the close was kept.':(ev===8?'It stopped soon after something covered the app (a notification or alarm).':'Time and steps are up to the last save (within a minute).');
-  return '<div class="recovered"><b>'+why+'</b><br>'+tail+'</div>';
 }
 /* Pace by rep: reps of 60 s+ and 150 m+, bar length = speed. */
 function renderPaceChart(x){
@@ -517,9 +592,9 @@ function renderPaceChart(x){
   var html='<div class="pace-chart"><div class="phase-detail-title">Pace by rep (GPS)</div>';
   reps.forEach(function(r){
     var w=Math.max(8,Math.round(fastest/r.pace*100));
-    html+='<div class="pace-row"><span class="pace-lbl">'+esc(histPhaseLabel(r.ty).charAt(0)+histPhaseLabel(r.ty).slice(1).toLowerCase().slice(0,4))+' '+r.k+'</span><div class="pace-track"><div class="pace-bar" style="width:'+w+'%;background:'+phaseColour(r.ty)+'"></div></div><span class="pace-val">'+esc(fmtPace(r.pace).replace(' /km',''))+'</span></div>';
+    html+='<div class="pace-row"><span class="pace-lbl">'+esc(histPhaseLabel(r.ty).charAt(0)+histPhaseLabel(r.ty).slice(1).toLowerCase().slice(0,4))+' '+r.k+'</span><div class="pace-track"><div class="pace-bar" style="width:'+w+'%;background:'+phaseColour(r.ty)+'"></div></div><span class="pace-val">'+esc(fmtPace(r.pace).replace(/ \/(km|mi)$/,''))+'</span></div>';
   });
-  return html+'<div class="meta">min/km &middot; shorter reps are left out because GPS can\'t time them reliably</div></div>';
+  return html+'<div class="meta">'+(useMiles()?'min/mi':'min/km')+' &middot; shorter reps are left out because GPS can\'t time them reliably</div></div>';
 }
 function toggleHistoryDetail(i){if(!savedHistory[i])return;savedHistory[i]._open=!savedHistory[i]._open;renderHistory();}
 function renderHistory(){
@@ -544,9 +619,7 @@ function clearHistory(){var btn=document.getElementById('clear-history-btn');if(
 function collect(){
   settings.warnVibrate=document.getElementById('warn-cb').checked;
   settings.startCountdown=document.getElementById('countdown-cb').checked;
-  settings.watchMetric=document.getElementById('metric-sel').value;
-  settings.paceBasis=document.getElementById('pace-sel').value;
-  settings.showCadence=settings.watchMetric==='cadence';
+  settings.showCadence=settings.watchMetric==='cadence';settings.locale=navigator.language||'';
   settings.halfwayCue=document.getElementById('halfway-cb').checked;
   settings.soundMode=document.getElementById('sound-cb').checked?1:0;
   settings.useGps=document.getElementById('gps-cb').checked;
