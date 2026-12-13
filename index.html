@@ -251,7 +251,7 @@ details.more[open] .chev{transform:rotate(90deg)}
       <div class="row"><div class="row-text"><span class="row-label">3-2-1 countdown</span><span class="row-desc">Before starting and when resuming</span></div><label class="sw"><input type="checkbox" id="countdown-cb" aria-label="3-2-1 countdown"><span></span></label></div>
       <div class="row"><div class="row-text"><span class="row-label">Halfway cue</span><span class="row-desc">One pulse halfway through phases of 20 s or more</span></div><label class="sw"><input type="checkbox" id="halfway-cb" aria-label="Halfway cue"><span></span></label></div>
       <div class="row" id="row-pace"><div class="row-text"><span class="row-label">Pace type</span><span class="row-desc" id="pace-desc"></span></div>
-        <div class="seg" role="radiogroup" aria-label="Pace type" id="pace-seg"><button type="button" data-v="auto">Auto</button><button type="button" data-v="rolling">30 s</button><button type="button" data-v="average">Avg</button></div></div>
+        <div class="seg" role="radiogroup" aria-label="Pace type" id="pace-seg"><button type="button" data-v="auto">Auto</button><button type="button" data-v="rolling">Current</button><button type="button" data-v="average">Avg</button></div></div>
       <div class="cal-wrap hidden" id="row-cal">
     <div id="cad-cal-card" class="experimental-card show">
       <div class="experimental-title">Cadence calibration</div>
@@ -291,7 +291,7 @@ details.more[open] .chev{transform:rotate(90deg)}
 <div class="toast" id="toast"></div>
 
 <script>
-var PAGE_VERSION='3.0t3';
+var PAGE_VERSION='3.0t7';
 var MAX_SEQUENCE=100; // Must match MAX_SEQUENCE in main.c
 var deletedIds=[],historyCleared=false,historyTotal=0;
 var workouts=[],savedHistory=[],editIdx=-1;
@@ -375,11 +375,11 @@ function regionOf(l){var m=/[-_]([A-Za-z]{2})(?:$|[-_])/.exec(String(l||''));ret
 function autoMiles(){var l=phoneLocale;if(!regionOf(l))l=navigator.language||'';return !!MILE_REGIONS[regionOf(l)];}
 function useMiles(){return settings.units==='mi'||(settings.units!=='km'&&autoMiles());}
 var METRIC_DESC={
-  pace:'Free Run: last 30 s. Intervals: this phase so far. Shows distance until GPS locks on.',
+  pace:'Free Run: current pace, smoothed over 30 s. Intervals: this phase so far. Shows distance until GPS locks on.',
   distance:'Distance so far, measured by phone GPS',
   cadence:'Estimated steps per minute (beta). Wrist step counts can run low.',
   off:'Step count only'};
-var PACE_DESC={auto:'Smart: last 30 s in Free Run, current phase in intervals',rolling:'Always the last 30 s',average:'Average for the whole run so far'};
+var PACE_DESC={auto:'Current pace in Free Run, this phase in intervals',rolling:'Current pace (smoothed over 30 s) in every workout',average:'Average for the whole run so far'};
 function refreshSettingsUI(){
   var gps=document.getElementById('gps-cb').checked,m=settings.watchMetric||'pace';
   setSeg('.metric-seg',m);setSeg('#units-seg',settings.units);setSeg('#pace-seg',settings.paceBasis);
@@ -529,7 +529,8 @@ function distanceText(x){
 function gpsNote(x){
   var g=x.gps,out=[];if(!g||!(g.v>=4))return '';
   if(g.ok&&g.pausedDist>=50)out.push('+'+esc(fmtKm(g.pausedDist))+' moved while paused (not counted)');
-  if(x.diag&&x.diag.resumed)out.push('Continued after the app closed');
+  if(x.diag&&x.diag.resumed)out.push(x.interrupt&&x.interrupt.activeS!=null?'App stopped at '+esc(hDur(x.interrupt.activeS))+' and the run was continued':'Continued after the app closed');
+  if(g.ok&&g.firstFixS>60)out.push('No GPS for the first '+Math.round(g.firstFixS/60)+' min, so that part isn\'t in this distance');
   if(!g.ok){
     if(!g.fixes)out.push('No GPS signal reached the phone this time, so distance is estimated from steps.');
     else out.push('GPS signal was patchy, so distance is estimated from steps.');
@@ -547,7 +548,10 @@ function gpsDetails(x){
     if(g.hbOk!=null){var tot=(Number(g.hbOk)||0)+(Number(g.hbFail)||0);L.push('Watch link '+(tot?Math.round(g.hbOk*100/tot)+'% ('+g.hbOk+' of '+tot+')':'no data')+(g.hbSkip?' &middot; '+g.hbSkip+' skipped (busy)':''));}
     else L.push('No watch heartbeats received (watch app older than 3.0?)');
     if(g.battS!=null&&g.battE!=null)L.push('Watch battery '+g.battS+'% &rarr; '+g.battE+'%');
+    if(g.firstHbS!=null&&g.firstHbS>30)L.push('Phone first heard from the watch '+secs(g.firstHbS)+' after GO');
     if(g.firstFixS!=null){if(g.firstFixS>30)L.push('First GPS fix '+(g.firstFixS>=120?Math.round(g.firstFixS/60)+' min':g.firstFixS+' s')+' after GO');}
+    if(g.jit)L.push('Pace jumps (median change per update): old '+g.jit.o+' &middot; new '+g.jit.n+(g.jit.s!=null?' &middot; phone speed '+g.jit.s:'')+' s/km');
+    if(g.spd!=null)L.push('Phone speed reading on '+g.spd+'% of fixes');
     else if(g.lateS>60)L.push('GPS started '+Math.round(g.lateS/60)+' min after GO');
     if(g.gaps)L.push('Watch app silent '+g.gaps+'&times; (closed or out of range)');
     if(g.errors)L.push(g.errors+' GPS error'+(g.errors===1?'':'s'));
@@ -579,8 +583,25 @@ function diagDetails(x){
   L.push('Free memory lowest '+(d.heapMin/1024).toFixed(1)+' KB &middot; at the end '+(d.heapNow/1024).toFixed(1)+' KB');
   if(d.skipped)L.push(d.skipped+' heartbeat'+(d.skipped===1?'':'s')+' skipped (watch busy)');
   if(d.launch!=null)L.push('Reopened '+(d.gapMin!=null?d.gapMin+' min later':'later')+' by '+(LAUNCH_NAMES[d.launch]||('reason '+d.launch)));
+  if(d.silentHb)L.push('Phone didn\'t answer for ~'+secs(d.silentHb*10));
+  if(d.phoneAtS)L.push('Phone app connected '+secs(d.phoneAtS)+' after GO');
   if(d.resumed)L.push('Continued after a close '+d.resumed+'&times;');
-  return '<div class="diag-block">'+L.join('<br>')+'</div>';
+  var out='<div class="diag-block">'+L.join('<br>')+'</div>';
+  var q=x.interrupt;
+  if(q){
+    var M=['<b>When the app stopped</b>'];
+    if(q.activeS!=null)M.push('At '+esc(hDur(q.activeS))+' into the run');
+    M.push(CLOSE_NAMES[q.close]||('Stopped unexpectedly &middot; last save: '+(LAST_EV[q.close]||('event '+q.close))));
+    if(q.covers)M.push('Screen covered '+q.covers+'&times;'+(q.sinceCover!=null?' &middot; last '+secs(q.sinceCover)+' before':'')+(q.coveredNow?' &middot; covered at the time':''));
+    if(q.btn)M.push('Last button '+(BTN_NAMES[q.btn]||'?')+(q.sinceBtn!=null?', '+secs(q.sinceBtn)+' before':''));
+    M.push('Watch battery '+q.batt+'% &middot; phone '+(q.phone?'connected':'disconnected'));
+    M.push('Free memory lowest '+(q.heapMin/1024).toFixed(1)+' KB &middot; then '+(q.heapNow/1024).toFixed(1)+' KB');
+    if(q.silentHb)M.push('Phone didn\'t answer for ~'+secs(q.silentHb*10));
+    if(q.phoneAtS)M.push('Phone app connected '+secs(q.phoneAtS)+' after GO');
+    if(q.launch!=null)M.push('Reopened '+(q.gapMin!=null?q.gapMin+' min later':'later')+' by '+(LAUNCH_NAMES[q.launch]||('reason '+q.launch)));
+    out+='<div class="diag-block">'+M.join('<br>')+'</div>';
+  }
+  return out;
 }
 /* Pace by rep: reps of 60 s+ and 150 m+, bar length = speed. */
 function renderPaceChart(x){
