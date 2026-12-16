@@ -209,6 +209,11 @@ details.more[open] .chev{transform:rotate(90deg)}
 .save-bar.dirty .save-state{color:#6c4b00;font-weight:650}
 .save-btn{border:0;border-radius:12px;background:#e5e5ea;color:#00468B;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap;min-height:48px}
 .save-bar.dirty .save-btn{background:#00468B;color:#fff}
+details.tshoot{margin-top:12px;border-top:1px solid #f2f2f7;padding-top:4px}
+details.tshoot>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:8px 0;cursor:pointer;font-size:11px;font-weight:800;color:#6e6e73;text-transform:uppercase;letter-spacing:.55px}
+details.tshoot>summary::-webkit-details-marker{display:none}
+details.tshoot>summary .chev{font-size:18px;margin-left:auto}
+details.tshoot[open]>summary .chev{transform:rotate(90deg)}
 .diag-block{margin-top:8px;padding:8px 10px;border-radius:8px;background:#eef3fa;color:#2c3e57;font-size:12px;line-height:1.5}
 .toast{bottom:96px}
 .footer-ver{text-align:center;font-size:11px;color:#aeaeb2;padding:6px 0 18px}
@@ -291,7 +296,7 @@ details.more[open] .chev{transform:rotate(90deg)}
 <div class="toast" id="toast"></div>
 
 <script>
-var PAGE_VERSION='3.0t7';
+var PAGE_VERSION='3.0.0';
 var MAX_SEQUENCE=100; // Must match MAX_SEQUENCE in main.c
 var deletedIds=[],historyCleared=false,historyTotal=0;
 var workouts=[],savedHistory=[],editIdx=-1;
@@ -617,6 +622,14 @@ function renderPaceChart(x){
   });
   return html+'<div class="meta">'+(useMiles()?'min/mi':'min/km')+' &middot; shorter reps are left out because GPS can\'t time them reliably</div></div>';
 }
+/* Release: GPS details and diagnostics sit in one block, closed by default.
+ * Only shown when Troubleshooting details is on in settings. */
+var tshootOpen={};
+function troubleshoot(x,i){
+  var inner=gpsDetails(x)+diagDetails(x);if(!inner)return '';
+  var key=x.id||i;
+  return '<details class="tshoot" data-k="'+esc(key)+'"'+(tshootOpen[key]?' open':'')+' onclick="event.stopPropagation()" ontoggle="tshootOpen[this.getAttribute(\'data-k\')]=this.open"><summary>Troubleshooting details<span class="chev">&#x203A;</span></summary>'+inner+'</details>';
+}
 function toggleHistoryDetail(i){if(!savedHistory[i])return;savedHistory[i]._open=!savedHistory[i]._open;renderHistory();}
 function renderHistory(){
   clearPendingDelete();
@@ -630,7 +643,7 @@ function renderHistory(){
     var distText=distanceText(x);
     var sl=(x.steps>0||distText)?'<div class="meta">'+(x.steps>0?esc(x.steps)+' steps':'')+(x.steps>0&&distText?' &middot; ':'')+distText+(x.cadence?' &middot; ~'+esc(x.cadence)+' SPM avg':'')+'</div>':'';
     var hrl=x.avgHr>0?'<div class="meta">HR '+x.avgHr+' avg'+(x.maxHr>0?' &middot; '+x.maxHr+' max':'')+'</div>':'';
-    html+='<div class="history-card '+(x._open?'open':'')+'" onclick="toggleHistoryDetail('+i+')"><div class="card-top"><div class="history-main"><div class="history-name">'+esc(x.name)+'</div><div class="'+bc+'">'+esc(x.type)+'</div></div><button id="session-del-'+i+'" class="del-btn icon-delete" onclick="event.stopPropagation();requestDelete(\'session\','+i+')" aria-label="Delete session"><span class="icon-glyph">&#x00d7;</span></button></div><div class="meta">'+esc(hDate(x.date))+' &middot; '+esc(hDur(x.duration))+(x.pausedS>=5?' active &middot; +'+esc(hDur(x.pausedS))+' paused':'')+'</div>'+sl+hrl+gpsNote(x)+renderRecovered(x)+(x._open?gpsDetails(x)+diagDetails(x):'')+'<div class="history-hint">'+(x._open?'Tap to collapse':'Tap for phase breakdown')+'</div>'+(x._open?renderPhaseDetail(x)+renderPaceChart(x):'')+'</div>';
+    html+='<div class="history-card '+(x._open?'open':'')+'" onclick="toggleHistoryDetail('+i+')"><div class="card-top"><div class="history-main"><div class="history-name">'+esc(x.name)+'</div><div class="'+bc+'">'+esc(x.type)+'</div></div><button id="session-del-'+i+'" class="del-btn icon-delete" onclick="event.stopPropagation();requestDelete(\'session\','+i+')" aria-label="Delete session"><span class="icon-glyph">&#x00d7;</span></button></div><div class="meta">'+esc(hDate(x.date))+' &middot; '+esc(hDur(x.duration))+(x.pausedS>=5?' active &middot; +'+esc(hDur(x.pausedS))+' paused':'')+'</div>'+sl+hrl+gpsNote(x)+renderRecovered(x)+'<div class="history-hint">'+(x._open?'Tap to collapse':'Tap for phase breakdown')+'</div>'+(x._open?renderPhaseDetail(x)+renderPaceChart(x)+troubleshoot(x,i):'')+'</div>';
   });
   e.innerHTML=html;
 }
