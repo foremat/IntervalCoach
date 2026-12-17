@@ -296,7 +296,7 @@ details.tshoot[open]>summary .chev{transform:rotate(90deg)}
 <div class="toast" id="toast"></div>
 
 <script>
-var PAGE_VERSION='3.0.0';
+var PAGE_VERSION='3.0.1';
 var MAX_SEQUENCE=100; // Must match MAX_SEQUENCE in main.c
 var deletedIds=[],historyCleared=false,historyTotal=0;
 var workouts=[],savedHistory=[],editIdx=-1;
@@ -570,13 +570,23 @@ function renderRecovered(x){
   var r=x.recovered;if(!r)return '';
   var ev=Number(r.event),closed=ev===6||ev===7;
   var why=closed?'Saved when the app closed mid-workout.':'Recovered after the app stopped unexpectedly.';
-  var tail=closed?'Everything up to the close was kept.':(ev===8?'It stopped soon after something covered the screen (a notification or alarm).':'Time and steps are up to the last save (within a minute).');
+  var tail=closed?'Everything up to the close was kept.':(ev===8?'It stopped soon after something covered the screen (a notification or alarm).':'Time, steps and phases are up to the last save (within a minute).');
   return '<div class="recovered"><b>'+why+'</b><br>'+tail+'</div>';
 }
 var BTN_NAMES=['','BACK','UP','SELECT','DOWN'];
 var LAUNCH_NAMES=['system','you','phone','wakeup','worker','quick launch','timeline','smartstrap'];
 var CLOSE_NAMES={0:'Ended normally',6:'Closed mid-workout (window closed)',7:'Closed mid-workout (app exit)'};
 var LAST_EV={1:'start',2:'pause',3:'resume',4:'phase change',5:'periodic save',8:'screen covered'};
+/* 3.0.1: crash trail event names (codes match the watch) */
+var TRAIL_NAMES={1:'Start',2:'Pause',3:'Resume',4:'Phase change',6:'Screen covered',7:'Button',10:'Phone reply',11:'Phone GPS update',12:'Session saved by phone',13:'Settings from phone',14:'Workout list request',15:'Workout sync',16:'Heartbeat skipped (busy)',17:'Heartbeat failed',19:'Phone stopped answering'};
+function mmss(s){s=Math.max(0,Number(s)||0);return Math.floor(s/60)+':'+pad(s%60);}
+function trailBlock(tr){
+  if(!tr||!tr.length)return '';
+  var L=['<b>Last events before it stopped</b>'];
+  tr.forEach(function(e){L.push(mmss(e.t)+' &middot; '+esc(TRAIL_NAMES[e.c]||('event '+e.c))+(e.n>1?' &times;'+e.n:''));});
+  L.push('<span style="opacity:.75">Times are into the workout. Saved at most a minute before the stop.</span>');
+  return '<div class="diag-block">'+L.join('<br>')+'</div>';
+}
 function secs(s){return s==null?'':(s<120?s+' s':Math.round(s/60)+' min');}
 function diagDetails(x){
   var d=x.diag,cb=document.getElementById('diag-cb');if(!d||!(cb?cb.checked:settings.showGpsDetails===true))return '';
@@ -606,6 +616,7 @@ function diagDetails(x){
     if(q.launch!=null)M.push('Reopened '+(q.gapMin!=null?q.gapMin+' min later':'later')+' by '+(LAUNCH_NAMES[q.launch]||('reason '+q.launch)));
     out+='<div class="diag-block">'+M.join('<br>')+'</div>';
   }
+  out+=trailBlock(x.trail);
   return out;
 }
 /* Pace by rep: reps of 60 s+ and 150 m+, bar length = speed. */
