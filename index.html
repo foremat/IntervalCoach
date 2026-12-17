@@ -223,12 +223,31 @@ details.tshoot[open]>summary .chev{transform:rotate(90deg)}
 .diag-block{margin-top:8px;padding:8px 10px;border-radius:8px;background:#eef3fa;color:#2c3e57;font-size:12px;line-height:1.5}
 .toast{bottom:96px}
 .footer-ver{text-align:center;font-size:11px;color:#aeaeb2;padding:6px 0 18px}
+/* 3.1.1: support & feedback as two plain list rows. */
+.sf{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden;margin-bottom:8px}
+.sf-row{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;min-height:60px;text-decoration:none;color:#1c1c1e;cursor:pointer}
+.sf-row+.sf-row,.sf-panel+.sf-row{border-top:1px solid #f2f2f7}
+.sf-row:focus-visible{outline:2px solid #00468B;outline-offset:-2px}
+.sf-ico{flex-shrink:0;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff}
+.sf-ico.fb{background:#00468B}.sf-ico.tip{background:#FF5E5B}
+.sf-text{flex:1;min-width:0}
+.sf-title{display:block;font-size:16px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sf-sub{display:block;font-size:12px;color:#8e8e93;margin-top:2px;line-height:1.35}
+.sf-row[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.sf-panel{display:none;padding:0 16px 14px}.sf-panel.open{display:block}
+.sf-frame{display:block;width:100%;border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px #e5e5ea}
+.sf-kofi{background:#f9f9f9}
+.sf-note{font-size:12px;color:#8e8e93;margin-top:8px;text-align:center}
+.sf-note a{color:#00468B}
+.sf-thanks{padding:18px 0 6px;text-align:center;font-weight:650;color:#087f3e}
+.wk-open{flex:1;min-width:0;display:flex;align-items:center;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.wk-open:focus-visible{outline:2px solid #00468B;outline-offset:2px;border-radius:6px}
 @media(min-width:480px){body{max-width:480px;margin:auto}}
 </style>
 </head>
 <body>
 <div id="list-view">
-  <div class="hdr"><h1>&#9201; Interval Coach</h1><div class="hdr-sub">Workout Configuration</div><div class="hdr-watch" id="hdr-watch"></div></div>
+  <div class="hdr"><h1>&#9201; Interval Coach</h1><div class="hdr-watch" id="hdr-watch"></div></div>
   <div id="load-error" class="load-error">Couldn't read your data from the watch app. Close this page and open settings again. Nothing has been changed.</div>
   <div class="section">
     <div style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0 4px"><div class="section-title" style="padding:0">Workouts</div><div id="wk-count" style="font-size:12px;color:#8e8e93"></div></div>
@@ -263,7 +282,7 @@ details.tshoot[open]>summary .chev{transform:rotate(90deg)}
       <div class="row"><div class="row-text"><span class="row-label">Halfway cue</span><span class="row-desc">One pulse halfway through phases of 20 s or more</span></div><label class="sw"><input type="checkbox" id="halfway-cb" aria-label="Halfway cue"><span></span></label></div>
       <div class="row" id="row-lap"><div class="row-text"><span class="row-label">Free Run laps</span><span class="row-desc" id="lap-desc"></span></div>
         <div class="seg" role="radiogroup" aria-label="Free Run laps" id="lap-seg"><button type="button" data-v="gps">GPS</button><button type="button" data-v="400">400 m</button></div></div>
-      <div class="row" id="row-pace"><div class="row-text"><span class="row-label">Pace type</span><span class="row-desc" id="pace-desc"></span></div>
+      <div class="row stack" id="row-pace"><div class="row-text"><span class="row-label">Pace type</span><span class="row-desc" id="pace-desc"></span></div>
         <div class="seg" role="radiogroup" aria-label="Pace type" id="pace-seg"><button type="button" data-v="auto">Auto</button><button type="button" data-v="rolling">Current</button><button type="button" data-v="average">Avg</button></div></div>
       <div class="cal-wrap hidden" id="row-cal">
     <div id="cad-cal-card" class="experimental-card show">
@@ -277,6 +296,22 @@ details.tshoot[open]>summary .chev{transform:rotate(90deg)}
       <div class="row"><div class="row-text"><span class="row-label">Troubleshooting details</span><span class="row-desc">Adds GPS, watch link and app-close details to each session in history</span></div><label class="sw"><input type="checkbox" id="diag-cb" aria-label="Troubleshooting details"><span></span></label></div>
       <button class="link-btn" onclick="resetDefaults()">Reset settings to defaults</button>
     </details>
+  </div>
+  <div class="section" id="support-feedback">
+    <div class="sf">
+      <a class="sf-row" id="fb-link" href="https://tally.so/r/7XDv90" aria-expanded="false" aria-controls="fb-panel">
+        <span class="sf-ico fb" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/></svg></span>
+          <span class="sf-text"><span class="sf-title">Send feedback</span><span class="sf-sub" id="fb-sub">Ideas, bugs, anything. No account needed.</span></span>
+          <span class="chev" aria-hidden="true">&#x203A;</span>
+        </a>
+        <div class="sf-panel" id="fb-panel"></div>
+      <a class="sf-row" id="support-btn" href="https://ko-fi.com/foremat" aria-expanded="false" aria-controls="tip-panel">
+        <span class="sf-ico tip" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg></span>
+          <span class="sf-text"><span class="sf-title">Buy me a coffee</span><span class="sf-sub">Keep updates coming and help me get a Round 2 for testing.</span></span>
+          <span class="chev" aria-hidden="true">&#x203A;</span>
+        </a>
+        <div class="sf-panel" id="tip-panel"></div>
+    </div>
   </div>
   <div class="footer-ver" id="footer-ver"></div>
   <div class="save-bar" id="save-bar"><span class="save-state" id="save-state">Everything is synced</span><button class="save-btn" onclick="sendAll()">Save &amp; Sync</button></div>
@@ -304,7 +339,7 @@ details.tshoot[open]>summary .chev{transform:rotate(90deg)}
 <div class="toast" id="toast"></div>
 
 <script>
-var PAGE_VERSION='3.1.0';
+var PAGE_VERSION='3.1.2';
 var MAX_SEQUENCE=100; // Must match MAX_SEQUENCE in main.c
 var deletedIds=[],historyCleared=false,historyTotal=0;
 var workouts=[],savedHistory=[],editIdx=-1;
@@ -359,7 +394,66 @@ function init(){
   document.getElementById('cad-mult').addEventListener('input',onSettingChange);
   bindSeg('.metric-seg','watchMetric');bindSeg('#units-seg','units');bindSeg('#pace-seg','paceBasis');bindSeg('#lap-seg','lapDist');
   applyWatchInfo();
+  bindSupport();
   renderList();
+}
+/* 3.1.2: feedback & support expand in place (as in Get Phased 4.8): the
+ * Tally form and Ko-fi tip panel load inside the page, so unsaved settings
+ * stay put. One panel open at a time; each loads only when first opened.
+ * Tally's embed address at a fixed height (its helper script stays blank in
+ * the Pebble app). After the form is sent it thanks and closes. The hrefs
+ * are a same-window fallback ("open full screen") if anything fails. */
+var TALLY_ID='7XDv90',KOFI='foremat';
+var FB_HEIGHT=460,TIP_HEIGHT=712;
+function watchName(){
+  var w=watchInfo;if(!w||!w.platform)return 'unknown';
+  var n=MODEL_NAMES[w.platform]||'Pebble';
+  if(/steel/i.test(w.model||''))n+=' Steel';
+  if(w.platform==='diorite'&&/hr/i.test(w.model||''))n='Pebble 2 HR';
+  return n;
+}
+function phoneOS(){var ua=navigator.userAgent||'';return /iPhone|iPad/.test(ua)?'iOS':/Android/.test(ua)?'Android':'other';}
+function fbQuery(){return 'version='+encodeURIComponent(PAGE_VERSION)+'&watch='+encodeURIComponent(watchName())+'&phone='+encodeURIComponent(phoneOS());}
+function tallyFull(){return 'https://tally.so/r/'+TALLY_ID+'?'+fbQuery();}
+function tallyEmbed(){return 'https://tally.so/embed/'+TALLY_ID+'?alignLeft=1&hideTitle=1&'+fbQuery();}
+var KOFI_FULL='https://ko-fi.com/'+KOFI,KOFI_EMBED='https://ko-fi.com/'+KOFI+'/?hidefeed=true&widget=true&embed=true&preview=true';
+function sfNote(html){return '<div class="sf-note">'+html+'</div>';}
+function buildFeedback(p){
+  p.innerHTML='<iframe class="sf-frame" title="Send feedback" height="'+FB_HEIGHT+'" style="height:'+FB_HEIGHT+'px" src="'+esc(tallyEmbed())+'"></iframe>'+
+    sfNote('Form not loading? <a href="'+esc(tallyFull())+'">Open it full screen</a>');
+}
+function buildTip(p){
+  p.innerHTML='<iframe class="sf-frame sf-kofi" title="Buy me a coffee" height="'+TIP_HEIGHT+'" src="'+KOFI_EMBED+'"></iframe>'+
+    sfNote('Payment not working here? <a href="'+KOFI_FULL+'">Open Ko-fi full screen</a>');
+}
+var SF_ROWS=[{btn:'fb-link',panel:'fb-panel',build:buildFeedback},{btn:'support-btn',panel:'tip-panel',build:buildTip}];
+function sfClose(r){var b=document.getElementById(r.btn),p=document.getElementById(r.panel);if(p)p.classList.remove('open');if(b)b.setAttribute('aria-expanded','false');}
+function bindSupport(){
+  var fb=document.getElementById('fb-link');if(fb)fb.href=tallyFull();
+  SF_ROWS.forEach(function(r){
+    var b=document.getElementById(r.btn),p=document.getElementById(r.panel);if(!b||!p)return;
+    b.addEventListener('click',function(ev){
+      ev.preventDefault();
+      var opening=!p.classList.contains('open');
+      SF_ROWS.forEach(sfClose);
+      if(!opening)return;
+      if(!p.getAttribute('data-built')){r.build(p);p.setAttribute('data-built','1');}
+      p.classList.add('open');b.setAttribute('aria-expanded','true');
+      setTimeout(function(){try{b.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){b.scrollIntoView(true);}},60);
+    });
+  });
+  window.addEventListener('message',function(e){
+    var o=(e.origin||'').replace(/^https?:\/\//,'');
+    if(!/(^|\.)tally\.so$/.test(o))return;
+    var d=typeof e.data==='string'?e.data:(function(){try{return JSON.stringify(e.data);}catch(x){return '';}})();
+    if(!/Tally\.FormSubmitted/.test(d))return;
+    var p=document.getElementById('fb-panel'),sub=document.getElementById('fb-sub');
+    if(sub)sub.textContent='Thanks! Sent. Tap to send another.';
+    setTimeout(function(){
+      if(p){p.innerHTML='<div class="sf-thanks">Thanks, I read every message.</div>';p.removeAttribute('data-built');}
+      setTimeout(function(){sfClose(SF_ROWS[0]);},2500);
+    },1500);
+  });
 }
 function updateCadenceControls(){var cb={checked:true},card=document.getElementById('cad-cal-card'),e=document.getElementById('cad-mult'),v=document.getElementById('cad-mult-value'),dl=document.getElementById('cad-default-label');if(!cb||!card||!e||!v)return;var n=Math.max(0.6,Math.min(1.8,Number(e.value)||1));v.textContent=n.toFixed(2)+'x';v.style.color=n>1.005?'#00468B':n<0.995?'#f09000':'#8e8e93';if(dl)dl.style.display=Math.abs(n-1.0)<0.01?'block':'none';if(cb.checked){card.classList.add('show');card.setAttribute('aria-hidden','false');}else{card.classList.remove('show');card.setAttribute('aria-hidden','true');}}
 /* ---- t3 settings ---------------------------------------------------- */
@@ -442,6 +536,13 @@ function pad(n){return n<10?'0'+n:String(n);}
 function fmtD(s){s=Number(s)||0;var m=Math.floor(s/60),x=s%60;return m?(x?m+'m '+x+'s':m+'m'):x+'s';}
 function total(w){return((w.run||0)+(w.jog||0)+(w.walk||0)+(w.rest||0))*(w.reps||1)+(w.warmup||0)+(w.cooldown||0);}
 function renderHistNav(){var e=document.getElementById('hist-nav-sub');if(!e)return;var n=savedHistory.length;if(!n){e.textContent='No sessions yet';return;}var x=savedHistory[0];e.textContent=n+' session'+(n===1?'':'s')+' \u00b7 last: '+(x.name||'Workout')+', '+hDate(x.date).split(' ')[0];}
+/* 3.1.1: "Run 5m + Jog 2m × 5 · ~50 min" (warm-up/cool-down implied by total) */
+function wkSummary(w){
+  var rep=[];[['run','Run'],['jog','Jog'],['walk','Walk'],['rest','Rest']].forEach(function(k){if(w[k[0]])rep.push(k[1]+' '+fmtD(w[k[0]]));});
+  var s=rep.join(' + ')+((w.reps||1)>1?' &times; '+(w.reps||1):'');
+  var extra=[];if(w.warmup)extra.push('warm-up');if(w.cooldown)extra.push('cool-down');
+  return s+' &middot; ~'+Math.round(total(w)/60)+' min'+(extra.length?' &middot; '+extra.join(' &amp; '):'');
+}
 function renderList(){renderHistNav();
   clearPendingDelete();
   var e=document.getElementById('workout-list'),countEl=document.getElementById('wk-count'),addBtn=document.getElementById('add-workout-btn'),note=document.getElementById('limit-note');
@@ -456,7 +557,8 @@ function renderList(){renderHistNav();
     var accent=w.run?'#009A00':w.jog?'#00AAFF':w.walk?'#FFAA00':'#FF3300';
     var upBtn=i>0?'<button class="btn-icon" aria-label="Move up" onclick="moveW('+i+',-1)"><span class="icon-glyph">&#x2191;</span></button>':'<span style="display:inline-block;width:36px"></span>';
     var dnBtn=i<workouts.length-1?'<button class="btn-icon" aria-label="Move down" onclick="moveW('+i+',1)"><span class="icon-glyph">&#x2193;</span></button>':'<span style="display:inline-block;width:36px"></span>';
-    return '<div class="wk-row"><div class="wk-accent" style="background:'+accent+'"></div><div class="wk-info"><div class="wk-name">'+esc(w.name)+'</div><div class="wk-sub">'+bits.join(' &middot; ')+' &middot; '+(w.reps||1)+' rounds &middot; ~'+Math.round(total(w)/60)+' min</div></div><div class="wk-btns">'+upBtn+dnBtn+'<button class="btn-icon" aria-label="Edit" onclick="startEdit('+i+')"><span class="icon-glyph">&#x270e;</span></button><button id="workout-del-'+i+'" class="btn-icon del icon-delete" aria-label="Delete" onclick="requestDelete(\'workout\','+i+')"><span class="icon-glyph">&#x00d7;</span></button></div></div>';
+    if(workouts.length<2){upBtn='';dnBtn='';}
+    return '<div class="wk-row"><button type="button" class="wk-open" aria-label="Edit '+esc(w.name)+'" onclick="startEdit('+i+')"><div class="wk-accent" style="background:'+accent+'"></div><div class="wk-info"><div class="wk-name">'+esc(w.name)+'</div><div class="wk-sub">'+wkSummary(w)+'</div></div></button><div class="wk-btns">'+upBtn+dnBtn+'<button id="workout-del-'+i+'" class="btn-icon del icon-delete" aria-label="Delete '+esc(w.name)+'" onclick="requestDelete(\'workout\','+i+')"><span class="icon-glyph">&#x00d7;</span></button></div></div>';
   }).join('');
 }
 function renderPhaseFields(){
